@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Personagens — Into the Bronze</title>
+
+  <style>
+    :root {
+      --fundo: #1f1712;
+      --fundo-card: #302319;
+      --fundo-card-claro: #3d2c1e;
+      --bronze: #c9823a;
+      --bronze-claro: #e2a35b;
+      --argila: #a65332;
+      --areia: #f0d3a4;
+      --texto: #f7ead2;
+      --texto-suave: #d6b98a;
+      --sombra: rgba(0, 0, 0, 0.45);
+      --borda: rgba(226, 163, 91, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at top, rgba(201, 130, 58, 0.25), transparent 35%),
+        linear-gradient(135deg, #140f0b 0%, var(--fundo) 48%, #2b1b11 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .pagina {
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .cabecalho {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .selo {
+      display: inline-block;
+      border: 1px solid var(--borda);
+      color: var(--bronze-claro);
+      background: rgba(48, 35, 25, 0.7);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 4.4rem);
+      line-height: 0.95;
+      color: var(--areia);
+      text-shadow: 0 4px 18px var(--sombra);
+      margin-bottom: 12px;
+    }
+
+    .subtitulo {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--texto-suave);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      line-height: 1.5;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(61, 44, 30, 0.96), rgba(48, 35, 25, 0.98)),
+        repeating-linear-gradient(45deg, transparent 0 12px, rgba(255,255,255,0.02) 12px 14px);
+      border: 1px solid var(--borda);
+      border-radius: 28px;
+      padding: clamp(20px, 4vw, 38px);
+      box-shadow: 0 24px 80px var(--sombra);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent, rgba(226, 163, 91, 0.08), transparent),
+        radial-gradient(circle at bottom right, rgba(166, 83, 50, 0.28), transparent 40%);
+    }
+
+    .conteudo {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .resultado {
+      min-height: 260px;
+      background: rgba(31, 23, 18, 0.74);
+      border: 1px solid rgba(240, 211, 164, 0.16);
+      border-radius: 22px;
+      padding: clamp(18px, 4vw, 28px);
+      white-space: pre-wrap;
+      line-height: 1.7;
+      font-size: clamp(1.02rem, 2.6vw, 1.25rem);
+      color: var(--texto);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .resultado:empty::before {
+      content: "Clique no botão abaixo para gerar um personagem sumério aleatório.";
+      color: var(--texto-suave);
+      font-style: italic;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .botao-principal {
+      min-width: 220px;
+      padding: 16px 24px;
+      font-size: 1.05rem;
+      color: #21150d;
+      background: linear-gradient(180deg, var(--bronze-claro), var(--bronze));
+      box-shadow: 0 10px 24px rgba(201, 130, 58, 0.28);
+    }
+
+    .botao-secundario {
+      padding: 14px 20px;
+      font-size: 0.98rem;
+      color: var(--areia);
+      background: rgba(240, 211, 164, 0.08);
+      border: 1px solid rgba(240, 211, 164, 0.2);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .rodape {
+      margin-top: 18px;
+      text-align: center;
+      color: rgba(240, 211, 164, 0.58);
+      font-size: 0.92rem;
+    }
+
+    @media (min-width: 760px) {
+      .conteudo {
+        grid-template-columns: 1fr;
+      }
+
+      .acoes {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 14px;
+        align-items: flex-start;
+      }
+
+      .card {
+        border-radius: 20px;
+      }
+
+      .botao-principal,
+      .botao-secundario {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="pagina">
+    <header class="cabecalho">
+      <div class="selo">Gerador aleatório</div>
+      <h1>Into the Bronze</h1>
+      <p class="subtitulo">
+        Crie personagens sumérios errantes com atributos, vestes, detalhes físicos,
+        equipamentos e pequenos tesouros para sua mesa de RPG.
+      </p>
+    </header>
+
+    <section class="card" aria-label="Gerador de personagem">
+      <div class="conteudo">
+        <pre id="resultado" class="resultado" aria-live="polite"></pre>
+
+        <div class="acoes">
+          <button id="gerar" class="botao-principal" type="button">
+            Gerar personagem
+          </button>
+
+          <button id="copiar" class="botao-secundario" type="button">
+            Copiar resultado
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <p class="rodape">
+      Role os dados. Aceite a poeira. Entre no bronze.
+    </p>
+  </main>
+
+  <script src="./app.js"></script>
+
+  <script>
+    const botaoCopiar = document.getElementById("copiar");
+    const areaResultado = document.getElementById("resultado");
+
+    botaoCopiar.addEventListener("click", async () => {
+      const texto = areaResultado.textContent.trim();
+
+      if (!texto) {
+        botaoCopiar.textContent = "Nada para copiar";
+        setTimeout(() => botaoCopiar.textContent = "Copiar resultado", 1200);
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(texto);
+        botaoCopiar.textContent = "Copiado!";
+      } catch (erro) {
+        botaoCopiar.textContent = "Erro ao copiar";
+      }
+
+      setTimeout(() => botaoCopiar.textContent = "Copiar resultado", 1200);
+    });
+  </script>
+</body>
+</html>
